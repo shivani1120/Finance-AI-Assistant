@@ -15,6 +15,33 @@ This repository includes a web app and a backend API. Sign in, upload financial 
 - Keep each user's documents and chat history separate.
 - Apply basic checks to questions, documents, and answers.
 
+## Screenshots
+
+These screenshots show a local browser run using fictional Demo Holdings reports. All company figures are made up for demonstration; they are not real financial data.
+
+| Sign in | Upload a PDF | Import a public report link |
+| --- | --- | --- |
+| ![Sign in screen](docs/screenshots/01-sign-in.png) | ![Upload a PDF](docs/screenshots/02-upload-file.png) | ![Import a report by link](docs/screenshots/03-upload-link.png) |
+
+| Ask a question and inspect its cited sources | Search report passages | Compare two annual reports |
+| --- | --- | --- |
+| ![Grounded answer with source excerpts](docs/screenshots/04-grounded-chat.png) | ![Matching report passages](docs/screenshots/05-search-passages.png) | ![Financial report comparison](docs/screenshots/06-report-comparison.png) |
+
+## Feature status
+
+| Feature | Status |
+| --- | --- |
+| Register, sign in, and keep each account's reports and history private | Implemented |
+| Upload text-based PDF reports or import supported public Reliance PDF links | Implemented |
+| Search report passages and ask questions with page references and source excerpts | Implemented |
+| Compare 2–5 reports, with source quotes and selected calculated metrics | Implemented; check extracted figures against the report |
+| Admin role management | Implemented in the protected API; there is no admin screen in the website |
+| Hybrid retrieval and optional reranking | Available as configuration; vector search is the default |
+| Share a report with selected users or teams | Not implemented |
+| Read scanned PDFs with OCR or interpret charts and images | Not implemented |
+| Continue multi-turn conversations with memory | Not implemented; saved questions are separate items |
+| Measured retrieval, answer, and extraction quality | Not yet measured; the checked-in labeled evaluation files are empty |
+
 ## How it works
 
 1. Upload a PDF and add details such as company and year.
