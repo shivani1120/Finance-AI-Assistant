@@ -106,6 +106,45 @@ Requests to protected endpoints use `Authorization: Bearer <access_token>`. Chat
 
 Settings such as chunk size, upload size, and model provider are in `.env.example`. Make local changes in `.env`, which is ignored by Git.
 
+## Evaluation
+
+The evaluation data must be labeled by a person against the source reports. The checked-in `eval/questions.csv` and `eval/extraction_labels.csv` contain headers only; `eval/questions.sample.csv` shows five explicitly marked placeholders and is not an evaluation dataset. No accuracy or latency benchmark has been measured yet.
+
+After adding hand-checked labels, run the scripts from the repository root:
+
+```bash
+python -m eval.run_retrieval_eval --user-id YOUR_USER_ID
+python -m eval.run_answer_eval --user-id YOUR_USER_ID
+python -m eval.run_extraction_eval --user-id YOUR_USER_ID
+```
+
+Answer evaluation invokes the configured chat model for answers and judge calls, which can use provider quota or incur cost. Retrieval evaluation measures hit rate at 1, 3, 5, and 10 only for answerable questions, requiring both the expected report filename and a labeled page. MRR uses the first result matching that report and page. Average retrieval latency includes all questions. Answer evaluation checks citation IDs and performs a simple figure/term support check, then asks the configured model for a strict correctness label. It exports up to 20 seeded judge results to `eval/results/answer/manual_review.csv`; fill in `manual_label` and rerun answer evaluation to calculate judge/human agreement. The script preserves manual labels and notes. These automatic checks are signals for review, not proof that a passage entails a claim. Extraction evaluation uses a default relative numeric tolerance of 1% and separately reports blanks and wrong confident values.
+
+Current results:
+
+| Configuration | hit@1 | hit@5 | MRR | Answer correctness | Refusal accuracy | p50 latency |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| not yet measured | not yet measured | not yet measured | not yet measured | not yet measured | not yet measured | not yet measured |
+
+To compare configurations, copy `eval/experiments.sample.yaml` to `eval/experiments.yaml`, replace the owner ID, and list the configurations you want to run. Before each chunk-size configuration, re-index the labeled reports with those chunk settings; the runner searches the corresponding separate Chroma collection but does not silently rebuild report vectors.
+
+```bash
+python -m eval.run_experiments --config eval/experiments.yaml
+```
+
+Real run artifacts, including the shared `eval/results/results.md` table, are written under `eval/results/`. They are ignored by Git so generated outputs and report data are not committed. The table is written only after running the experiment script against labeled data; until then all results are **not yet measured**.
+
+## Design decisions
+
+- **Chroma** stores and searches the chunk vectors already used by the application. The current collection remains in use for the current default embedding and chunk settings.
+- **Hybrid retrieval** combines vector and BM25 rankings with Reciprocal Rank Fusion. A small BM25Okapi-style scorer runs over the already user-filtered Chroma chunks, avoiding a second search database or an additional runtime dependency. Vector-only remains the default. Set `RETRIEVAL_MODE=hybrid` to enable it.
+- **Optional reranking** uses FastEmbed's cross-encoder support. Set `RERANKER=none` (default) or a supported model name, and adjust `RERANK_TOP_N`.
+- **Chunk experiments use separate Chroma collections** named from the configured collection, embedding provider/model, chunk size, and overlap. The current default uses the existing collection name to preserve indexed vectors. Re-index documents after changing chunks or embedding models.
+- **User isolation** is applied in Chroma filters before vector lookup and before BM25 loads its candidate text. The evaluation scripts also require the owner user ID for the same reason.
+- **LangGraph is used** to orchestrate chat input checks, intent classification, retrieval, document safety, context construction, answer generation, and output validation. It is part of the running chat flow, not a planned feature.
+
+The CI workflow runs backend pytest checks and frontend tests/build on pushes to `main` and pull requests. Tests mock model calls and do not call external AI APIs.
+
 ## Current limitations
 
 - Only PDFs with selectable text are supported. Scanned PDFs need OCR, which is not included.
@@ -115,7 +154,7 @@ Settings such as chunk size, upload size, and model provider are in `.env.exampl
 - Registration checks the email format and domain's mail DNS records, but it does not verify mailbox ownership with a confirmation email.
 - Use public or sample reports for a portfolio demo. Do not expose the API publicly with real financial documents until access limits, HTTPS, data retention, and backups are configured.
 - If you change the embedding model, use a new Chroma collection and upload the PDFs again. Vectors from different models cannot be mixed.
-- Automated test coverage is limited.
+- Retrieval, answer, and extraction quality are not yet measured because no manually labeled evaluation dataset has been supplied.
 
 ## Frontend development
 

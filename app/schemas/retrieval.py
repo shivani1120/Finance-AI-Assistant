@@ -44,10 +44,15 @@ class RetrievedChunk(BaseModel):
     document_type: str
     page_number: int | None = None
     content: str
-    distance: float = Field(description="Chroma cosine distance; smaller values rank closer")
-    similarity_score: float = Field(
-        description="Derived as 1 - cosine distance; a ranking score, not a probability"
+    distance: float | None = Field(
+        default=None,
+        description="Chroma cosine distance when a vector match exists; smaller values rank closer",
     )
+    similarity_score: float | None = Field(
+        default=None,
+        description="1 - cosine distance when a vector match exists; not a probability",
+    )
+    retrieval_method: str = "vector"
 
 
 class RetrievalResponse(BaseModel):

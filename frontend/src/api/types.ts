@@ -86,8 +86,9 @@ export interface RetrievedChunk {
   document_type: DocumentType;
   page_number: number | null;
   content: string;
-  distance: number;
-  similarity_score: number;
+  distance: number | null;
+  similarity_score: number | null;
+  retrieval_method: "vector" | "hybrid" | "bm25";
 }
 
 export interface RetrievalResponse {

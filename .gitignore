@@ -19,6 +19,8 @@ data/
 uploads/
 chroma-data/
 evaluation/reports/
+eval/results/*
+!eval/results/.gitkeep
 
 # macOS metadata.
 .DS_Store

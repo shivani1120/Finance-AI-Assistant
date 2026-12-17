@@ -1,0 +1,21 @@
+# Copy to experiments.yaml and edit after manually labeling the CSV files.
+seed: 42
+dataset: eval/questions.csv
+user_id: "REPLACE_WITH_OWNER_USER_ID"
+configurations:
+  - name: vector-1000
+    retrieval_mode: vector
+    reranker: none
+    chunk_size: 1000
+    chunk_overlap: 150
+  - name: hybrid-1000
+    retrieval_mode: hybrid
+    reranker: none
+    chunk_size: 1000
+    chunk_overlap: 150
+  - name: hybrid-bge-reranker-1000
+    retrieval_mode: hybrid
+    reranker: "Xenova/ms-marco-MiniLM-L-6-v2"
+    rerank_top_n: 20
+    chunk_size: 1000
+    chunk_overlap: 150

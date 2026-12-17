@@ -1,0 +1,6 @@
+id,question,question_type,company,reporting_year,expected_answer,expected_pages,source_filename,notes
+PLACEHOLDER_FACT,PLACEHOLDER: add a human-written fact question,fact,PLACEHOLDER_COMPANY,2000,PLACEHOLDER: add a verified answer,1,PLACEHOLDER_REPORT.pdf,Template row only; replace every placeholder after checking the cited report page.
+PLACEHOLDER_TABLE,PLACEHOLDER: add a human-written table question,table,PLACEHOLDER_COMPANY,2000,PLACEHOLDER: add a verified answer,1;2,PLACEHOLDER_REPORT.pdf,Template row only; pages must contain the labeled table values.
+PLACEHOLDER_UNANSWERABLE_1,PLACEHOLDER: ask about a fact absent from the chosen report,unanswerable,PLACEHOLDER_COMPANY,2000,,,PLACEHOLDER_REPORT.pdf,Template row only; confirm by checking the complete report.
+PLACEHOLDER_UNANSWERABLE_2,PLACEHOLDER: ask about another fact absent from the chosen report,unanswerable,PLACEHOLDER_COMPANY,2000,,,PLACEHOLDER_REPORT.pdf,Template row only; confirm by checking the complete report.
+PLACEHOLDER_FACT_2,PLACEHOLDER: add another human-written fact question,fact,PLACEHOLDER_COMPANY,2000,PLACEHOLDER: add a verified answer,1,PLACEHOLDER_REPORT.pdf,Template row only; replace every placeholder after checking the cited report page.
